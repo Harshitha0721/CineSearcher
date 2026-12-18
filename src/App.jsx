@@ -1,24 +1,14 @@
-import "./App.css";
-// eslint-disable-next-line import/extensions
-import logo from "./logo.svg";
+import responseInterceptors from "apis/axios";
+import { QueryClient, QueryClientProvider } from "react-query";
 
+import MovieList from "./Components/MovieList";
+
+const queryClient = new QueryClient();
+
+responseInterceptors();
 const App = () => (
-  <div className="App">
-    <header className="App-header">
-      <img alt="logo" className="App-logo" src={logo} />
-      <p>
-        Edit <code>src/App.js</code> and save to reload.
-      </p>
-      <a
-        className="App-link"
-        href="https://reactjs.org"
-        rel="noopener noreferrer"
-        target="_blank"
-      >
-        Learn React
-      </a>
-    </header>
-  </div>
+  <QueryClientProvider client={queryClient}>
+    <MovieList />
+  </QueryClientProvider>
 );
-
 export default App;
