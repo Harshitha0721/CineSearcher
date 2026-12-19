@@ -5,5 +5,10 @@ const fetchMovies = ({ searchTerm }) =>
     params: { apikey: process.env.REACT_APP_OMDB_API_KEY, s: searchTerm },
   });
 
-const moviesApi = { fetchMovies };
+const showMovieDetails = ({ imdbID }) =>
+  axios.get("https://www.omdbapi.com/", {
+    params: { apikey: process.env.REACT_APP_OMDB_API_KEY, i: imdbID },
+  });
+
+const moviesApi = { fetchMovies, showMovieDetails };
 export default moviesApi;
