@@ -1,7 +1,7 @@
 import { useState } from "react";
 
 import { useDebounce } from "hooks/useDebounce";
-import { useMoviesApi } from "hooks/useMoviesApi";
+import { useFetchMovies } from "hooks/useMoviesApi";
 import useQueryParams from "hooks/useQueryParams";
 import { filterNonNull } from "neetocist";
 import { Search } from "neetoicons";
@@ -20,7 +20,7 @@ const MovieList = () => {
   const queryParams = useQueryParams();
   const { searchTerm = "" } = queryParams;
   const [searchKey, setSearchKey] = useState(searchTerm);
-  const { data = {}, isLoading } = useMoviesApi(searchTerm);
+  const { data = {}, isLoading } = useFetchMovies(searchTerm);
   const { Search: movies = [], Error: errorMessage } = data;
 
   const debounceFunc = useDebounce(value => {
